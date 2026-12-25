@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Codflame · cttymoj 的算法笔记、信息学竞赛题解与 C++ 实践。"><title>算法笔记 · Codflame</title><style>*{box-sizing:border-box}
+body{--bg:#faf9f5;--fg:#182f30;--dim:#596d69;--line:#dce1da;--tag:#e4eee6;--hot:#b54826;background:var(--bg);color:var(--fg);margin:0;font:16px/1.8 system-ui,'Noto Sans SC',sans-serif}
+body.dark{--bg:#102123;--fg:#edf1e6;--dim:#a9bdb8;--line:#354849;--tag:#233d3e;--hot:#ffa37a}
+button,input{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover,.on{color:var(--hot)}
+header,main,footer{width:min(1080px,91%);margin:auto}
+header,nav,footer,.bar,.tools,.logo,.meta{display:flex;align-items:center;gap:20px}
+header,footer,.bar{justify-content:space-between}
+header{height:86px}
+nav{font-size:15px}
+.logo{gap:8px;font:bold 24px Georgia;letter-spacing:-1px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;padding:56px 5%;background:#f6e9cf;color:#163536}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.eyebrow,time,small,.tag{font:13px/1.7 ui-monospace,monospace}
+.eyebrow{letter-spacing:2px;font-weight:bold;color:#a04327}
+.hero h1{font:700 clamp(34px,4.5vw,60px)/1.18 Georgia,'Noto Serif CJK SC',serif;letter-spacing:-1px;margin:17px 0}
+.hero p{margin:0 0 24px;font-size:15px}
+.read{background:#163936;color:#fff;border-radius:30px;padding:11px 21px;font-size:14px;display:inline-block}
+.read:hover{color:#ffca95}
+.bar{margin:34px 0 15px}
+.bar h2{margin:0;font-size:23px}
+.tools{gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tools button,.tag{border-radius:9px;padding:5px 12px;font-size:14px}
+.tools button.on{background:var(--fg);color:var(--bg)}
+.tag{background:var(--tag);font-size:12px}
+input{cursor:text;width:min(44vw,255px);padding:7px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+input::placeholder,time,footer,.desc,.meta{color:var(--dim)}
+.post{border-top:1px solid var(--line);display:grid;grid-template-columns:128px 1fr 36px;align-items:center;padding:24px 0;gap:10px}
+.post h3{margin:0 0 6px;font-size:21px;line-height:1.5}
+.desc,footer{font-size:14px}
+.arrow{font-size:22px;transition:transform .2s}
+.post:hover .arrow{transform:translateX(5px)}
+footer{margin:56px auto 0;border-top:1px solid var(--line);padding:24px 0}
+article{max-width:740px;margin:30px auto;font-size:17px;line-height:2}
+article h1{font-size:clamp(28px,4vw,40px);line-height:1.35}
+article h2{margin:1.7em 0 .6em;font-size:23px}
+article a{color:var(--hot)}
+.meta{font-size:14px;gap:12px}
+pre{background:#122d32;color:#e5f3ec;border-radius:16px;padding:22px;overflow:auto;font:14px/1.85 monospace}
+pre b{color:#ffc294}
+pre i{color:#86ceac}
+aside{padding:18px 22px;background:var(--tag);border-radius:12px}
+#progress{position:fixed;top:0;height:3px;background:#ee7348;z-index:2}
+.copy{float:right;color:var(--hot);font-size:14px}
+.next{display:block;border-top:1px solid var(--line);margin-top:42px;padding-top:20px}
+@media(max-width:720px){.hero{padding:28px 22px 143px}
+.hero svg{height:72%;top:auto;left:-39%;width:139%}
+.hero p{max-width:225px;font-size:14px}
+.hero h1{font-size:37px}
+.post{grid-template-columns:1fr 22px;gap:8px}
+.post time{grid-column:1/-1}
+.post h3{font-size:19px}
+header{height:70px}
+nav{gap:12px;font-size:14px}
+.logo{font-size:21px}
+.tools{gap:2px}
+.tools button{padding:5px 9px}
+footer{font-size:12px}
+.bar h2{font-size:20px}
+.meta{flex-wrap:wrap}
+article{font-size:16px}
+}
+</style></head>
+<body><div id="progress"></div><header><a href="#home" class="logo"><svg width="28" height="34" viewBox="0 0 28 34"><path fill="#ef6437" d="M13 1C16 11 0 14 2 24Q4 33 15 33Q31 31 25 13L21 18Q23 8 13 1"/><path fill="#ffcb69" d="M16 16Q3 29 15 33Q24 29 16 16"/></svg>Codflame</a><nav><a href="#home">首页</a><a href="#notes">归档</a><a href="#about">关于</a><button id="mode" aria-label="切换夜间模式"></button></nav></header>
+<template id="cover"><section class="hero"><svg viewBox="0 0 1080 330" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mist"><stop stop-color="#f6e9cf"/><stop offset=".32" stop-color="#f6e9cf"/><stop offset=".62" stop-color="#f6e9cf" stop-opacity="0"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f6e9cf"/><stop offset="1" stop-color="#ffc489"/></linearGradient><filter id="grain"><feTurbulence baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<path fill="url(#sky)" d="M0 0H1080V330H0Z"/><circle cx="805" cy="122" r="74" fill="#ed7046"/>
+<path fill="#fff3db" d="M606 107q82-12 128-5l95 5zm226 22q82-12 146 0z"/>
+<path d="M598 69l8 3 6-6m18 16 6 2 5-5m-2-26 10 4 8-7" fill="none" stroke="#264546" stroke-width="2"/>
+<path fill="#d9b797" d="M0 330L0 175L4 179L8 175L12 178L16 182L20 178L24 178L28 183L32 179L36 177L40 182L44 179L48 177L52 182L56 180L60 177L64 182L68 183L72 179L76 184L80 187L84 183L88 188L92 192L96 189L100 193L104 199L108 196L112 198L116 205L120 203L124 203L128 209L132 208L136 206L140 211L144 210L148 206L152 210L156 209L160 203L164 205L168 205L172 198L176 198L180 199L184 191L188 191L192 192L196 185L200 183L204 186L208 180L212 177L216 181L220 177L224 173L228 177L232 175L236 171L240 176L244 175L248 171L252 175L256 176L260 171L264 174L268 176L272 171L276 172L280 175L284 169L288 168L292 171L296 165L300 162L304 164L308 159L312 154L316 156L320 151L324 145L328 147L332 144L336 136L340 138L344 137L348 130L352 131L356 132L360 126L364 127L368 130L372 125L376 126L380 131L384 127L388 127L392 133L396 132L400 131L404 137L408 137L412 134L416 140L420 141L424 138L428 143L432 144L436 140L440 143L444 145L448 140L452 142L456 145L460 139L464 139L468 143L472 138L476 137L480 141L484 138L488 136L492 141L496 140L500 137L504 143L508 144L512 141L516 147L520 150L524 148L528 154L532 159L536 157L540 162L544 169L548 167L552 171L556 178L560 176L564 178L568 185L572 184L576 184L580 190L584 189L588 187L592 192L596 192L600 188L604 192L608 192L612 187L616 190L620 192L624 186L628 188L632 191L636 186L640 186L644 191L648 187L652 187L656 192L660 190L664 189L668 196L672 195L676 193L680 199L684 200L688 198L692 203L696 205L700 202L704 206L708 208L712 204L716 206L720 209L724 203L728 203L732 206L736 200L740 198L744 200L748 195L752 190L756 192L760 188L764 181L768 184L772 180L776 173L780 175L784 174L788 167L792 168L796 169L800 162L804 164L808 166L812 160L816 161L820 165L824 160L828 160L832 165L836 161L840 159L844 164L848 162L852 158L856 162L860 159L864 152L868 154L872 151L876 143L880 143L884 141L888 132L892 131L896 130L900 121L904 118L908 118L912 110L916 106L920 107L924 101L928 96L932 98L936 94L940 88L944 92L948 90L952 85L956 88L960 88L964 83L968 87L972 89L976 84L980 87L984 91L988 86L992 88L996 92L1000 88L1004 87L1008 91L1012 87L1016 85L1020 89L1024 85L1028 81L1032 85L1036 82L1040 76L1044 79L1048 77L1052 71L1056 73L1060 73L1064 67L1068 68L1072 70L1076 65L1080 65V330Z"/>
+<path fill="#98aca0" d="M0 330L0 243L4 244L8 238L12 238L16 240L20 233L24 232L28 234L32 229L36 226L40 230L44 226L48 222L52 227L56 225L60 221L64 225L68 225L72 221L76 225L80 227L84 222L88 225L92 228L96 223L100 225L104 228L108 223L112 222L116 226L120 221L124 218L128 221L132 216L136 211L140 214L144 209L148 203L152 204L156 201L160 193L164 194L168 193L172 185L176 185L180 185L184 178L188 178L192 180L196 174L200 173L204 177L208 173L212 171L216 176L220 174L224 172L228 177L232 176L236 174L240 179L244 179L248 176L252 180L256 182L260 177L264 180L268 182L272 176L276 178L280 180L284 175L288 174L292 177L296 172L300 170L304 173L308 169L312 166L316 170L320 168L324 164L328 169L332 169L336 165L340 170L344 172L348 169L352 174L356 178L360 176L364 180L368 187L372 185L376 188L380 195L384 194L388 196L392 204L396 203L400 203L404 210L408 210L412 208L416 215L420 215L424 212L428 216L432 218L436 213L440 216L444 218L448 213L452 215L456 218L460 214L464 214L468 219L472 215L476 215L480 221L484 219L488 218L492 224L496 224L500 222L504 229L508 231L512 229L516 235L520 238L524 235L528 240L532 244L536 241L540 244L544 249L548 245L552 246L556 250L560 246L564 244L568 248L572 243L576 240L580 243L584 239L588 234L592 236L596 233L600 227L604 229L608 227L612 220L616 222L620 222L624 216L628 217L632 219L636 213L640 213L644 217L648 213L652 212L656 217L660 214L664 211L668 217L672 214L676 211L680 216L684 214L688 209L692 213L696 212L700 206L704 208L708 208L712 200L716 200L720 201L724 193L728 191L732 192L736 185L740 182L744 184L748 178L752 173L756 176L760 172L764 167L768 170L772 169L776 164L780 168L784 168L788 163L792 167L796 170L800 166L804 169L808 174L812 170L816 172L820 178L824 174L828 175L832 181L836 178L840 177L844 182L848 180L852 177L856 181L860 179L864 173L868 175L872 173L876 166L880 167L884 167L888 160L892 160L896 162L900 156L904 155L908 158L912 153L916 153L920 157L924 154L928 153L932 159L936 157L940 155L944 162L948 162L952 160L956 166L960 168L964 164L968 169L972 172L976 168L980 171L984 175L988 170L992 171L996 175L1000 170L1004 168L1008 172L1012 167L1016 163L1020 167L1024 162L1028 157L1032 160L1036 157L1040 152L1044 154L1048 153L1052 147L1056 149L1060 150L1064 144L1068 146L1072 149L1076 144L1080 145V330Z"/>
+<path fill="#558682" d="M0 330L0 243L4 243L8 235L12 234L16 235L20 229L24 227L28 230L32 225L36 222L40 227L44 223L48 220L52 225L56 224L60 220L64 225L68 225L72 221L76 225L80 227L84 222L88 224L92 226L96 221L100 221L104 224L108 218L112 217L116 220L120 214L124 211L128 214L132 210L136 205L140 208L144 205L148 200L152 204L156 202L160 197L164 201L168 202L172 197L176 201L180 205L184 201L188 204L192 210L196 207L200 210L204 216L208 215L212 216L216 224L220 223L224 223L228 231L232 231L236 229L240 236L244 237L248 234L252 238L256 240L260 236L264 239L268 242L272 237L276 239L280 242L284 238L288 238L292 243L296 239L300 238L304 244L308 242L312 241L316 247L320 247L324 245L328 252L332 254L336 252L340 259L344 262L348 260L352 266L356 271L360 269L364 273L368 278L372 276L376 278L380 284L384 281L388 280L392 286L396 283L400 280L404 284L408 282L412 277L416 281L420 279L424 273L428 275L432 275L436 268L440 270L444 271L448 264L452 265L456 268L460 262L464 262L468 266L472 262L476 261L480 266L484 263L488 261L492 267L496 265L500 262L504 267L508 267L512 262L516 266L520 267L524 261L528 263L532 264L536 257L540 257L544 259L548 251L552 249L556 251L560 244L564 240L568 241L572 235L576 230L580 232L584 227L588 221L592 224L596 221L600 215L604 217L608 217L612 211L616 214L620 216L624 210L628 213L632 216L636 212L640 213L644 218L648 215L652 215L656 220L660 217L664 215L668 221L672 219L676 215L680 219L684 218L688 213L692 216L696 216L700 210L704 212L708 213L712 206L716 207L720 209L724 204L728 204L732 207L736 203L740 202L744 207L748 205L752 203L756 210L760 209L764 208L768 215L772 217L776 215L780 222L784 226L788 224L792 230L796 235L800 233L804 237L808 243L812 240L816 243L820 249L824 246L828 247L832 253L836 250L840 249L844 254L848 252L852 249L856 253L860 251L864 245L868 248L872 247L876 241L880 243L884 244L888 238L892 240L896 243L900 238L904 239L908 244L912 240L916 240L920 245L924 243L928 242L932 247L936 246L940 243L944 248L948 247L952 243L956 247L960 247L964 241L968 243L972 243L976 235L980 235L984 236L988 228L992 225L996 226L1000 218L1004 214L1008 215L1012 208L1016 202L1020 204L1024 198L1028 192L1032 194L1036 190L1040 183L1044 185L1048 183L1052 177L1056 178L1060 178L1064 172L1068 173L1072 174L1076 168L1080 168V330Z"/>
+<path fill="#28585b" d="M0 330L0 238l4 -6 4 6L4 240L8 235L12 237l4 -4 4 4L16 241L20 238L24 239l4 -2 4 2L28 245L32 243L36 243l4 -2 4 2L40 250L44 249L48 249l4 -3 4 3L52 255L56 256L60 254l4 -5 4 5L64 260L68 261L72 258l4 -7 4 7L76 263L80 265L84 261l4 -9 4 9L88 264L92 267L96 262l4 -10 4 10L100 263L104 267L108 262l4 -10 4 10L112 262L116 266L120 263l4 -8 4 8L124 261L128 266L132 264l4 -6 4 6L136 262L140 268L144 268l4 -4 4 4L148 265L152 272L156 273l4 -2 4 2L160 271L164 278L168 281l4 -2 4 2L172 279L176 285L180 291l4 -3 4 3L184 289L188 293L192 300l4 -5 4 5L196 298L200 301L204 308l4 -7 4 7L208 306L212 307L216 314l4 -9 4 9L220 312L224 310L228 316l4 -10 4 10L232 315L236 311L240 316l4 -10 4 10L244 315L248 310L252 313l4 -8 4 8L256 313L260 307L264 309l4 -6 4 6L268 311L272 305L276 306l4 -4 4 4L280 309L284 304L288 304l4 -3 4 3L292 308L296 304L300 303l4 -2 4 2L304 309L308 306L312 305l4 -3 4 3L316 310L320 310L324 307l4 -4 4 4L328 313L332 313L336 310l4 -7 4 7L340 314L344 316L348 311l4 -9 4 9L352 314L356 316L360 310l4 -10 4 10L364 311L368 314L372 307l4 -10 4 10L376 306L380 308L384 302l4 -9 4 9L388 298L392 300L396 294l4 -7 4 7L400 289L404 291L408 286l4 -4 4 4L412 279L416 281L420 278l4 -3 4 3L424 271L428 273L432 272l4 -2 4 2L436 265L440 267L444 268l4 -3 4 3L448 262L452 263L456 266l4 -4 4 4L460 261L464 262L468 266l4 -6 4 6L472 262L476 261L480 267l4 -8 4 8L484 264L488 261L492 266l4 -10 4 10L496 264L500 260L504 265l4 -10 4 10L508 263L512 258L516 261l4 -9 4 9L520 261L524 254L528 255l4 -7 4 7L532 256L536 249L540 249l4 -5 4 5L544 250L548 244L552 242l4 -3 4 3L556 245L560 239L564 237l4 -2 4 2L568 241L572 237L576 235l4 -2 4 2L580 240L584 238L588 236l4 -4 4 4L592 241L596 242L600 240l4 -6 4 6L604 246L608 248L612 246l4 -8 4 8L616 251L620 256L624 254l4 -10 4 10L628 258L632 264L636 261l4 -10 4 10L640 264L644 270L648 268l4 -9 4 9L652 269L656 275L660 273l4 -7 4 7L664 271L668 277L672 275l4 -5 4 5L676 272L680 277L684 277l4 -3 4 3L688 272L692 277L696 277l4 -2 4 2L700 273L704 276L708 279l4 -2 4 2L712 274L716 277L720 281l4 -4 4 4L724 278L728 280L732 286l4 -6 4 6L736 284L740 285L744 292l4 -8 4 8L748 292L752 292L756 300l4 -10 4 10L760 301L764 300L768 308l4 -10 4 10L772 310L776 308L780 314l4 -9 4 9L784 317L788 314L792 318l4 -7 4 7L796 321L800 317L804 320l4 -5 4 5L808 323L812 318L816 318l4 -3 4 3L820 321L824 316L828 314l4 -2 4 2L832 318L836 313L840 309l4 -2 4 2L844 313L848 309L852 304l4 -4 4 4L856 308L860 304L864 297l4 -6 4 6L868 299L872 298L876 291l4 -8 4 8L880 293L884 293L888 287l4 -10 4 10L892 288L896 290L900 284l4 -10 4 10L904 284L908 287L912 282l4 -9 4 9L916 280L920 283L924 278l4 -7 4 7L928 275L932 278L936 273l4 -5 4 5L940 267L944 269L948 265l4 -3 4 3L952 257L956 258L960 254l4 -2 4 2L964 245L968 244L972 242l4 -2 4 2L976 232L980 230L984 228l4 -3 4 3L988 219L992 215L996 215l4 -6 4 6L1000 207L1004 202L1008 204l4 -8 4 8L1012 197L1016 192L1020 194l4 -9 4 9L1024 190L1028 184L1032 188l4 -10 4 10L1036 185L1040 179L1044 183l4 -9 4 9L1048 182L1052 176L1056 179l4 -8 4 8L1060 180L1064 174L1068 175l4 -5 4 5L1072 177L1076 171L1080 170l4 -3 4 3V330Z"/>
+<path fill="#143b40" d="M0 330L0 303l4 -12 4 12L4 308L8 306L12 311l4 -8 4 8L16 317L20 316L24 319l4 -5 4 5L28 327L32 326L36 327l4 -4 4 4L40 334L44 334L48 333l4 -6 4 6L52 340L56 340L60 337l4 -10 4 10L64 342L68 343L72 339l4 -14 4 14L76 343L80 344L84 338l4 -18 4 18L88 341L92 343L96 338l4 -20 4 20L100 339L104 342L108 337l4 -19 4 19L112 337L116 342L120 339l4 -17 4 17L124 338L128 343L132 341l4 -12 4 12L136 340L140 346L144 346l4 -8 4 8L148 344L152 350L156 352l4 -5 4 5L160 349L164 354L168 357l4 -4 4 4L172 353L176 357L180 361l4 -6 4 6L184 356L188 358L192 362l4 -9 4 9L196 357L200 356L204 360l4 -14 4 14L208 354L212 351L216 354l4 -18 4 18L220 349L224 344L228 347l4 -20 4 20L232 343L236 336L240 338l4 -20 4 20L244 335L248 328L252 330l4 -17 4 17L256 328L260 321L264 322l4 -13 4 13L268 323L272 317L276 317l4 -8 4 8L280 320L284 314L288 314l4 -5 4 5L292 318L296 314L300 313l4 -4 4 4L304 318L308 315L312 312l4 -5 4 5L316 317L320 315L324 312l4 -9 4 9L328 316L332 315L336 309l4 -13 4 13L340 312L344 312L348 305l4 -17 4 17L352 307L356 307L360 300l4 -20 4 20L364 299L368 300L372 293l4 -20 4 20L376 291L380 293L384 286l4 -17 4 17L388 283L392 286L396 281l4 -13 4 13L400 277L404 280L408 277l4 -9 4 9L412 273L416 278L420 277l4 -5 4 5L424 273L428 278L432 280l4 -4 4 4L436 276L440 281L444 285l4 -5 4 5L448 281L452 285L456 290l4 -8 4 8L460 287L464 290L468 296l4 -13 4 13L472 293L476 294L480 300l4 -17 4 17L484 298L488 297L492 302l4 -20 4 20L496 301L500 298L504 303l4 -20 4 20L508 302L512 297L516 301l4 -18 4 18L520 302L524 297L528 300l4 -14 4 14L532 302L536 297L540 299l4 -9 4 9L544 303L548 299L552 301l4 -6 4 6L556 306L560 303L564 304l4 -4 4 4L568 311L572 310L576 311l4 -5 4 5L580 319L584 320L588 319l4 -8 4 8L592 327L596 329L600 328l4 -12 4 12L604 335L608 339L612 337l4 -17 4 17L616 342L620 347L624 344l4 -19 4 19L628 347L632 352L636 348l4 -20 4 20L640 349L644 354L648 350l4 -18 4 18L652 349L656 353L660 349l4 -14 4 14L664 346L668 350L672 348l4 -10 4 10L676 343L680 347L684 346l4 -6 4 6L688 341L692 345L696 345l4 -4 4 4L700 340L704 343L708 346l4 -5 4 5L712 341L716 344L720 348l4 -8 4 8L724 344L728 346L732 351l4 -12 4 12L736 348L740 348L744 354l4 -16 4 16L748 351L752 350L756 356l4 -19 4 19L760 354L764 350L768 355l4 -20 4 20L772 353L776 348L780 351l4 -18 4 18L784 350L788 343L792 344l4 -15 4 15L796 344L800 336L804 336l4 -10 4 10L808 336L812 328L816 326l4 -6 4 6L820 327L824 320L828 317l4 -4 4 4L832 319L836 313L840 309l4 -5 4 5L844 312L848 308L852 303l4 -7 4 7L856 307L860 304L864 297l4 -12 4 12L868 300L872 299L876 292l4 -16 4 16L880 294L884 295L888 288l4 -19 4 19L892 289L896 291L900 285l4 -20 4 20L904 284L908 286L912 280l4 -18 4 18L916 277L920 279L924 273l4 -15 4 15L928 268L932 270L936 265l4 -10 4 10L940 258L944 260L948 255l4 -6 4 6L952 247L956 248L960 245l4 -4 4 4L964 237L968 237L972 236l4 -4 4 4L976 229L980 228L984 229l4 -7 4 7L988 223L992 222L996 225l4 -11 4 11L1000 220L1004 219L1008 224l4 -15 4 15L1012 220L1016 219L1020 224l4 -19 4 19L1024 222L1028 220L1032 226l4 -20 4 20L1036 226L1040 223L1044 228l4 -19 4 19L1048 229L1052 225L1056 228l4 -15 4 15L1060 230L1064 225L1068 227l4 -11 4 11L1072 230L1076 224L1080 224l4 -7 4 7V330Z"/>
+<path fill="#16393b" d="M921 212h52v-36h-52zM906 177l41-28 40 28zM956 151h7v17h-7z"/>
+<path fill="#ffbe72" d="M929 182h10v12h-10zM951 182h11v12h-11z"/>
+<path d="M947 197q25 25-53 37t-70 17q12 9 87 11t-41 24l-225 44h-91l283-50q92-12 20-13t-39-21q16-7 78-15t51-34" fill="#ffcf96"/>
+<path fill="url(#mist)" d="M0 0H1080V330H0Z"/>
+<path filter="url(#grain)" opacity=".12" d="M0 0H1080V330H0Z"/></svg><div class="eyebrow">CTTYMOJ / OI NOTES</div><h1>山间算法笔记</h1><p>从一个小样例出发，把每一步想明白。</p><a class="read" href="#note-1">读一篇 · 差分与 GCD &nbsp; →</a></section></template><main id="main"></main><footer><span>© 2026 Codflame</span><a href="https://github.com/cttymoj">GitHub ↗</a><a href="#home">回到首页 ↑</a></footer><script>
+const notes=[
+  [
+    "差分",
+    "差分以后，最大公约数去哪了？",
+    "从一组数的公因子出发，理解为什么区间加只需要改两个点。",
+    "P2086",
+    "把 12、18、30 换成差分，得到 12、6、12。两组数的最大公约数都是 6。可要是把原数组整体加 1，差分的后两项完全不变，答案却变成了 1。",
+    "为什么要留一个基准值",
+    "设 d[i] = a[i] − a[i−1]。如果 k 整除区间里的每个数，当然也整除任意相邻两项的差。反过来，只要 k 整除 a[l] 和区间内部的所有差，就能用 a[i] = a[i−1] + d[i] 逐个推回去。两边的公因子集合完全相同，最大的那个自然也相同。",
+    "gcd(a[l…r]) = gcd(a[l], d[l+1], …, d[r])",
+    "区间加变成两次单点修改",
+    "给 [l,r] 加 x。内部每一对相邻元素都一起增加，作差后 x 消掉了。只有左端 d[l] 增加 x，右端外侧 d[r+1] 减少 x。用一棵线段树同时维护区间和与差值的 GCD，前缀和就能还原 a[l]。",
+    "// C++17，sum 和 query_gcd 均使用闭区间\nvoid modify(int l, int r, long long x)\n{\n    add(l, x);\n    if (r < n) add(r + 1, -x);\n}\nlong long ask(int l, int r)\n{\n    long long first = sum(1, l);\n    if (l == r) return std::abs(first);\n    return std::gcd(first, query_gcd(l + 1, r));\n}",
+    "推广到二维时，选矩形左上角作基准，还要保留首行的横向差分、首列的纵向差分和内部的二维差分。只留下一个角和内部差分，无法还原两条边。"
+  ],
+  [
+    "图论",
+    "从欧拉路径到欧拉回路，只差一条边",
+    "起点和终点已经指定，为什么还能放心地把它们连起来？",
+    "P6628",
+    "想从 s 出发，把所有边恰好走一次，最后停在 t。假设这条路线已经存在，走完后再从 t 回到 s，不就得到了一条回路吗？",
+    "反过来更重要",
+    "给无向图加一条有独立编号的虚边 (s,t)。找到欧拉回路后，把回路看作一个环，从虚边后面剪开，再删掉虚边。如果得到的是从 t 到 s 的路径，反转即可。即使原图已有多条连接 s、t 的边，也只删那个特殊编号。",
+    "固定起终点的欧拉路径 ⇔ 加入指定虚边后的欧拉回路",
+    "最优性从哪里来",
+    "在需要额外付费补边的题目里，虚边只用于表达起终点约束，费用设为零。任意一种真实补边方案在转换前后都花同样的钱，而且两边的可行方案一一对应，因此最小费用不变。",
+    "// deg 为原图的度数，odd 表示补边前的奇偶性\nvector<int> odd(n + 1);\nfor (int i = 1; i <= n; ++i)\n    odd[i] = deg[i] & 1;\nodd[s] ^= 1;\nodd[t] ^= 1;",
+    "如果 s 等于 t，两次异或会抵消。另一个容易漏掉的条件是连通性。两个互不相交的三角形里每个点的度都是偶数，却无法一笔走完。"
+  ],
+  [
+    "动态规划",
+    "有障碍的方格路，为什么只减去一次？",
+    "按第一个碰到的障碍分类，把整张网格压缩成少量关键点。",
+    "",
+    "从 (0,0) 走到 (3,3)，每次向右或向上走一步。有两个障碍 A=(1,1)、B=(2,2)。一共有 20 条路径，经过 A 和经过 B 的各有 12 条。直接减两次会得到 −4。",
+    "给每条坏路径找唯一归属",
+    "先撞 A 的有 12 条。走到 B 一共有 6 种走法，其中 4 种先经过 A，所以先撞 B 的只有 (6−4)×2=4 条。最终答案为 20−12−4=4。",
+    "每条不合法路径都有且只有一个最先经过的障碍。",
+    "把终点也放进序列",
+    "将障碍去重，加上终点，按 x 再按 y 升序排列。f[i] 表示走到第 i 个关键点、此前没碰过障碍的路径数。W(j,i) 是两点间忽略障碍的路径数，即 C(Δx+Δy, Δx)。若无法到达则为零。",
+    "// p[0] 是起点，p[1..m] 是障碍，p[m+1] 是终点\n// W 返回取模后的 long long，mod = 1000000007\nfor (int i = 1; i <= m + 1; ++i)\n{\n    f[i] = W(0, i);\n    for (int j = 1; j < i; ++j)\n    {\n        if (p[j].y > p[i].y) continue;\n        f[i] = (f[i] - f[j] * W(j, i) % mod + mod) % mod;\n    }\n}",
+    "从 j 到 i 的后半段允许再撞障碍，因为这条路已经归给了 j。用阶乘和逆阶乘预处理组合数后，N×N 网格的总时间复杂度为 O(N + m²)，其中 m 是障碍数。"
+  ],
+  [
+    "C++",
+    "root = update(root, i) 用的是哪个根？",
+    "用一次可持久化更新，分清传值、引用和赋值的时间。",
+    "",
+    "假设 root 是整数 7，update 的第一个形参按值传递。执行 root = update(root, i) 时，函数收到 7 的副本。函数返回 12 后，赋值才把 12 写到 root 里。",
+    "旧版本去了哪里",
+    "覆盖变量 root 只是改掉一个编号。只要更新过程中只写新节点，旧节点仍在内存池里。若以后还想访问历史版本，就要先记住旧编号。",
+    "可持久化的关键在于保留旧的节点和访问它们的入口。",
+    "一条路径上的复制",
+    "下面的动态开点线段树用编号 0 表示空树，节点池和计数器全局零初始化。每次更新只复制根到叶子路径上的节点，其余子树直接共享。",
+    "int update(int pre, int l, int r, int pos)\n{\n    int rt = ++cur;\n    tr[rt] = tr[pre];\n    ++tr[rt].sum;\n    if (l == r) return rt;\n    int mid = l + (r - l) / 2;\n    if (pos <= mid)\n        tr[rt].ls = update(tr[pre].ls, l, mid, pos);\n    else\n        tr[rt].rs = update(tr[pre].rs, mid + 1, r, pos);\n    return rt;\n}",
+    "如果形参写成 int&，函数内部就能提前修改调用者的变量。对这里的普通整数传值写法，C++14 和 C++17 得到的根编号相同。"
+  ]
+];
+const $=id=>document.getElementById(id),main=$('main'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');let cat='',q='';
+function theme(d){document.body.classList.toggle('dark',d);$('mode').textContent=d?'☀':'☾'}theme(localStorage.codtheme?localStorage.codtheme==='dark':matchMedia('(prefers-color-scheme:dark)').matches);$('mode').onclick=()=>{theme(!document.body.classList.contains('dark'));localStorage.codtheme=document.body.classList.contains('dark')?'dark':'light'};
+function filter(){let html='';notes.forEach(([tag,title,desc,id],i)=>{if((!cat||tag===cat)&&notes[i].join(' ').toLowerCase().includes(q.trim().toLowerCase()))html+='<a class="post" href="#note-'+(i+1)+'"><time>2026.12.25<br><span class="tag">'+tag+'</span></time><div><h3>'+title+'</h3><div class="desc">'+desc+'</div></div><span class="arrow">↗</span></a>'});$('list').innerHTML=html||'<p>没有匹配的笔记，试试其他关键词。</p>';document.querySelectorAll('.tools button').forEach(b=>b.classList.toggle('on',b.dataset.tag===cat))}
+function draw(){let hash=location.hash,n=Number(hash.split('-')[1])-1,p=notes[n];document.title=(p?p[1]:hash==='#about'?'关于':'算法笔记')+' · Codflame';if(hash==='#about'){main.innerHTML='<article><a href="#home">← 返回首页</a><h1>关于 Codflame</h1><p>这里是 cttymoj 的算法笔记本。记录做题时最值得停下来想一想的地方，从一个过不了的样例、一条没想通的转移，到能写进代码的证明。</p><p>示例以 C++17 为主。题目链接指向原题，代码片段聚焦文章讨论的步骤。</p><a href="https://github.com/cttymoj">GitHub ↗</a></article>'}else if(p){let [tag,title,desc,id,intro,a,b,key,c,d,code,end]=p;main.innerHTML='<article><a href="#notes">← 全部笔记</a><h1>'+title+'</h1><div class="meta"><span class="tag">'+tag+'</span> 2026.12.25 · cttymoj '+(id?'<a href="https://www.luogu.com.cn/problem/'+id+'">延伸练习 '+id+' ↗</a>':'')+'</div><p>'+intro+'</p><h2>'+a+'</h2><p>'+b+'</p><aside>'+key+'</aside><h2>'+c+'</h2><p>'+d+'</p><button class="copy" id="copy">复制代码</button><small>C++17 · 核心片段</small><pre><code>'+esc(code).replace(/\b(int|long|void|if|else|return|for|continue|vector)\b/g,'<b>$1</b>').replace(/\/\/[^\n]*/g,'<i>$&</i>')+'</code></pre><p>'+end+'</p><a class="next" href="#note-'+((n+1)%notes.length+1)+'">下一篇 → '+notes[(n+1)%notes.length][1]+'</a></article>';$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('copy').textContent='已复制'}catch{$('copy').textContent='请选中代码复制'}}}else{main.innerHTML=(hash==='#notes'?'':$('cover').innerHTML)+'<section class="bar"><h2>全部笔记 <small>0'+notes.length+'</small></h2><input type="search" id="search" placeholder="搜索文章或题号…" aria-label="搜索笔记"></section><div class="tools">'+['',...new Set(notes.map(p=>p[0]))].map(t=>'<button data-tag="'+t+'">'+(t||'全部')+'</button>').join('')+'</div><section id="list"></section>';$('search').value=q;$('search').oninput=e=>{q=e.target.value;filter()};document.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>{cat=b.dataset.tag;filter()});filter()}window.scrollTo(0,0);progressBar()}
+function progressBar(){$('progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.onscroll=progressBar;window.onhashchange=draw;draw();
+</script></body></html>
