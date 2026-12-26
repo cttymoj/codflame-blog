@@ -5,13 +5,13 @@
 *{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#182c30;font:16px/1.7 system-ui,"Noto Sans CJK SC",sans-serif}header,main,footer{width:min(1120px,90%);margin:auto}header,footer,.row,summary,.search{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:78px}small,.no,footer,.issue{font:12px/1.5 ui-monospace,monospace;letter-spacing:1px;color:#536669}header b{font: bold 23px Georgia;letter-spacing:-1px;display:flex;align-items:center;gap:9px}header svg{width:25px}#hero{position:relative;isolation:isolate;background:#eeeada;height:clamp(300px,29vw,392px);overflow:hidden;border-radius:4px;display:flex;align-items:center}canvas{position:absolute;width:100%;height:100%;inset:0;z-index:-1}#hero div{margin-left:6%}h1{font:normal clamp(54px,7.7vw,105px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.065em;margin:14px 0 20px}p{margin:0;letter-spacing:2px;font:17px/1.7 'Noto Serif CJK SC',serif}.issue{color:#a64430;letter-spacing:3px}.issue:before{content:'';display:inline-block;background:#b6432c;width:29px;height:1px;vertical-align:middle;margin-right:12px}.row{margin:46px 0 24px}h2{font:600 27px/1.5 'Noto Serif CJK SC',serif;margin:4px 0}#count{color:#a64430}.search{width:min(340px,38%);border-bottom:1px solid #79908c;padding:9px 2px;gap:10px}.search svg{width:20px;flex:none}input{background:none;border:0;color:inherit;font:15px system-ui;min-width:0;width:100%;outline:none}.search:focus-within{border-color:#ac3627}details{border-top:1px solid #c7ceca}summary{cursor:pointer;list-style:none;padding:22px 4px;font-size:18px;font-weight:590}summary::-webkit-details-marker{display:none}summary:hover,details[open]>summary{color:#ae402a}summary .no{width:38px;color:#a64430}summary small{margin-left:auto;font-weight:normal}summary .name{flex:1}details details{margin-left:54px}details details summary{font-size:16px;padding:16px 4px}details details details summary{font:600 16px/1.6 ui-monospace,monospace}details details details{margin-left:26px}summary:before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:6px}details[open]>summary:before{transform:rotate(45deg)}.meta{display:flex;align-items:center;justify-content:space-between;color:#526563;font-size:13px;gap:14px}button{color:#ac402a;background:none;border:none;white-space:nowrap;cursor:pointer;padding:10px 0}pre{background:#13282d;color:#e6efec;overflow:auto;font:14px/1.8 ui-monospace,monospace;padding:24px;tab-size:4;border-radius:6px;margin:6px 0 28px}pre b{color:#f6be81}pre i{color:#94c6b7;font-style:normal}footer{border-top:1px solid #c7ceca;padding:28px 0 44px}#empty{padding:32px 0}kbd{font:13px monospace}::selection{background:#ea9a70;color:#13282d}
 @media(max-width:700px){header{height:64px}header small{font-size:10px}#hero{height:340px;align-items:flex-start}#hero div{margin-top:30px}h1{font-size:clamp(50px,14vw,74px);margin:8px 0 10px}p{font-size:14px}.row{display:block;margin:28px 0 16px}.search{width:100%;margin-top:12px}h2{font-size:23px}details details,details details details{margin-left:10px}summary{gap:8px;font-size:16px;padding:18px 2px}summary .no{width:24px}pre{padding:15px;font-size:13px}.issue{font-size:10px}kbd{display:none}}
 @media(prefers-color-scheme:dark){body{background:#101c20;color:#e7e9df}header small,footer,summary small,.meta{color:#adbfbe}#hero{color:#14272d}summary:hover,details[open]>summary,summary .no,#count,button{color:#ffa180}details,footer{border-color:#36474b}input::placeholder{color:#a7b2b5}}
-</style></head>
+#list>details>summary{display:grid;grid-template-columns:88px 92px minmax(0,1fr);justify-content:start;gap:16px;padding:20px 6px}#list>details>summary:before{display:none}#list>details>summary .no{width:auto;white-space:nowrap;font-size:12px}#list>details>summary small{margin:0;font:600 15px monospace;grid-area:1/2}#list>details>summary .name{grid-area:1/3;font-size:17px}.solution{max-width:810px;margin:0 auto 24px;line-height:1.95}.solution h3{margin:0 0 7px;font-size:14px;color:#ba553a;letter-spacing:2px}.solution aside{border-left:2px solid #bc5b41;padding:2px 15px;margin:16px 0;font-size:14px}.solution details{margin:18px 0 0}.solution summary{justify-content:start;font:14px monospace}.solution .meta{flex-wrap:wrap}#pager{display:flex;justify-content:center;gap:24px;align-items:center;padding:25px 0;border-top:1px solid #909d9955}#pager button{font:14px system-ui;color:inherit}@media(max-width:640px){#list>details>summary{grid-template-columns:86px 1fr;gap:6px 10px;padding:16px 0}#list>details>summary .name{grid-area:2/1/3/3}#list>details>summary small{font-size:14px}.solution{font-size:15px}}</style></head>
 <body>
 <header><b><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M15 0C18 12 1 13 2 24Q3 35 16 36C11 28 25 23 20 13Q26 21 22 34C38 22 25 6 15 0" fill="#c34629"/></svg>Codflame</b><small>ALGORITHM JOURNAL</small></header>
 <main><section id="hero"><canvas aria-hidden="true"></canvas><div><span class="issue">个人博客</span><h1>Codflame</h1><p>一个弱省的oier</p></div></section>
-<section class="row"><div><small id="count" aria-live="polite"></small><h2>算法题集 · 代码存档</h2></div>
-<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="搜索题号、算法或标签" placeholder="搜索题号、算法或标签"><kbd>/</kbd></label></section>
-<section id="list"></section></main><footer><span>© 2026 Codflame</span><span>blog.codflame.top</span></footer>
+<section class="row"><div><small id="count" aria-live="polite"></small><h2>题解与代码</h2></div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="搜索题号、标题或算法" placeholder="搜索题号、标题或算法"><kbd>/</kbd></label></section>
+<section id="list"></section><nav aria-label="题目分页" id="pager"></nav></main><footer><span>© 2026 Codflame</span><span>blog.codflame.top</span></footer>
 <script>
 const problems=[
  {
@@ -246,31 +246,115 @@ function group(parent,label,qty,num){
  const note=document.createElement('small');note.textContent=qty;
  head.append(name,note);el.append(head);parent.append(el);return el
 }
+const guide={
+ "P5490": [
+  "矩形面积并",
+  "把矩形拆成左右两条竖边，按横坐标扫描。相邻两次事件之间，覆盖的纵向长度不变，所以先用根节点的覆盖长度乘真实横坐标差，再处理这一列的加减。节点覆盖计数为正时取整段长度，否则合并子节点。",
+  "原代码尚未输出 ans。还需更新上一次的横坐标，用原坐标计算宽度，并在覆盖计数归零时恢复子区间贡献。"
+ ],
+ "CF500E": [
+  "多米诺骨牌",
+  "从右往左算每张牌倒下后最远能触及的位置。二分找到直接撞到的最后一张牌，用线段树查询这段里最远的连锁终点。到下一张未被撞到的牌之间的空隙必须补齐，倍增维护跳转和累计空隙，询问时从高位往下跳。"
+ ],
+ "CF1146E": [
+  "条件取反",
+  "一次操作只会改变符号。对同一绝对值的正负两个候选，若都满足条件就翻转，若只有一个满足，操作后两者的符号就相同。按阈值划分值域，用线段树维护强制为正、强制为负、取反和不变四种映射，最后按原值单点查询。"
+ ],
+ "CF840D": [
+  "区间高频值",
+  "设 t = ⌊区间长度 / k⌋ + 1。区间排序后，同一个值会占据一段连续排名。任何长度至少为 t 的段都包含 1、1+t、1+2t、… 中的一个排名。用两棵前缀主席树之差按这些排名查询，遇到第一个频次达标的值就是最小答案。"
+ ],
+ "CF484E": [
+  "长度固定的最高围栏",
+  "按高度从高到低激活位置，每激活一个位置就保存一个线段树版本。节点维护前缀、后缀和最长连续激活长度，跨中点的答案是左后缀加右前缀。在询问区间里二分第一个最长段达到 k 的版本，对应的高度就是答案。"
+ ],
+ "CF813E": [
+  "限制每个值的贡献",
+  "对位置 i，记录同一个数在它之前第 k 次出现的位置 pre[i]，不足 k 次记为 0。区间内恰好每个数的前 k 次出现满足 pre[i] < l。用主席树维护 pre 的前缀频次，查询版本 r 与 l−1 的差在 [0,l−1] 中的总数。"
+ ],
+ "P2633": [
+  "树上第 k 小",
+  "每个节点保存从根到自己的权值频次树。设 w 为 u、v 的最近公共祖先，路径频次等于 T[u] + T[v] − T[w] − T[parent(w)]，这样 w 恰好保留一次。同步向下走，左侧计数不足 k 时扣掉它再进右侧，最后映射回原权值。"
+ ],
+ "P4097": [
+  "线段上的最高点",
+  "把线段只插入它覆盖的横坐标范围。李超树在中点留下较高的直线，另一条直线至多在一侧反超，只需向那侧递归。竖线段取较高端点。查询时沿根到叶比较候选，等高取较小编号。"
+ ],
+ "P3919": [
+  "可持久化数组",
+  "每个版本由一棵线段树的根表示。修改时复制从根到目标叶子的路径，未经过的子树直接共享。查询操作沿指定版本向下找值，再把该版本的根交给新版本。这样一次修改只新增 O(log n) 个节点。"
+ ],
+ "P3834": [
+  "区间第 k 小",
+  "离散化权值，为每个前缀建一棵频次线段树。查询 [l,r] 时，两个版本左儿子的计数差就是区间里落在较小一半的元素数 c。若 k ≤ c 就往左，否则往右找第 k−c 小，直到叶子。"
+ ],
+ "P3081": [
+  "山坡漫步",
+  "沿当前山坡走到右端点，下一步要落在正下方最高的线段上。按左端点扫描，利用线段互不相交的性质排除当前山坡上方的候选。把其余线段按左闭右开区间加入李超树，在落点横坐标查最大值，找不到就结束。"
+ ],
+ "P7497": [
+  "带封锁的区间乘加",
+  "线段树分开维护封锁和未封锁位置的和，以及未封锁位置数。把乘加统一成 v → mv + b，只对未封锁的和做 m × sum + b × len。封锁用覆盖层数处理重叠，第 t 次操作封锁 x 步，就在第 t+x+1 次操作前解除这一层。"
+ ],
+ "P4971": [
+  "断罪者",
+  "用并查集维护集合，每个集合配一个有序集合，按罪恶值和题目规定的编号优先级排序。清零或削减时先删旧键再插新键，合并时把小集合并入大集合。最后累加各集合最大值，按死亡方式减去或加上全局最大值。",
+  "此处按洛谷 P4971《断罪者》写题解。原代码从质数幂出发，用优先队列枚举乘积，与该题不匹配，按原稿保留。"
+ ],
+ "P1377": [
+  "还原二叉搜索树",
+  "把每个键的插入时间记为优先级。按键值做中序遍历时有序，而任意子树里最先插入的键必为根，因此目标树就是按插入时间建的小根笛卡尔树。用单调栈维护右链，最后按根、左、右输出。"
+ ],
+ "P4027": [
+  "货币兑换",
+  "设 f[i] 为第 i 天最多能持有的现金。若第 j 天买到两种券各 X、Y 份，第 i 天卖出可得 AᵢX + BᵢY = Bᵢ(X · Aᵢ/Bᵢ + Y)。每次买入对应一条直线，在 Aᵢ/Bᵢ 处查最大值乘 Bᵢ，与 f[i−1] 取大，再按当天比例插入新直线。"
+ ],
+ "P15263": [
+  "圆环上的配对",
+  "枚举最短配对 (i,j)，令它的环距为 d。其余每对都能安排在两段弧之间，因为较短弧内部的两点距离不足 d。把圆展开，一侧位置 x 的合法搭档在 [x+d, x+C−d] 内。两端都单调右移，所以贪心匹配最靠左的可用点，给后面留出空间。按配对数记录最大 d，最后取后缀最大值。"
+ ],
+ "P4069": [
+  "路径上的一次函数",
+  "在 w = LCA(s,t) 处分开路径。令 D 为到根的距离，从 s 上行到点 u 的代价是 a(D[s]−D[u])+b，下行则是 a(D[s]+D[u]−2D[w])+b。两段都是关于 D[u] 的直线。树链剖分把路径拆成区间，再用李超树插入线段、查询区间最小值。"
+ ],
+ "P3437": [
+  "矩形堆叠",
+  "新积木落下时，底面高度由覆盖范围内的最高点决定。先查底面矩形的最大值，加上积木高度得到新顶面，再对整块区域取最大值。四叉树把矩形分成四块，完整覆盖时记录标记，部分查询时也要计入祖先标记。"
+ ],
+ "P10463": [
+  "区间加与最大公约数",
+  "令 d[i] = a[i] − a[i−1]。区间加 x 只改变 d[l] 和 d[r+1]。能整除首项和所有相邻差的数，也能逐项整除整个区间，因此答案为 gcd(a[l], d[l+1], …, d[r])。用差分前缀和还原首项，单点查询直接取绝对值。"
+ ],
+ "P4648": [
+  "曼哈顿距离计数",
+  "一维排序后滑窗统计。二维改用 x+y 和 x−y，曼哈顿距离就变为两坐标差绝对值的最大值。三维取 x+y+z 和分别翻转一个符号的三个和，原理相同。按第一维滑窗，其余维用树状数组做范围计数，先查询再插入，保证每对只算一次。",
+  "原代码三维分支的容斥式中途出现分号，最后两项没有累加到 ans。应将八项连成一个完整表达式。"
+ ]
+};
+const size=20,pager=document.querySelector('#pager');let pageNo=1;
 function render(){
- const norm=s=>s.toLowerCase().replace(/\s/g,'');
- const words=field.value.trim().toLowerCase().split(/\s+/);
- const found=problems.filter(x=>words.every(w=>norm([x.cat,x.id,...x.tags,'Problem'+x.i,'C++',x.i===1?'【模板】矩形面积并':''].join(' ')).includes(w)));
- list.replaceChildren();document.querySelector('#count').textContent=found.length+' / '+problems.length+' 题';
- if(!found.length){list.innerHTML='<div id="empty">没有找到匹配的题目</div>';return}
- const groups=(a,f)=>Array.from(new Set(a.map(f)),key=>[key,a.filter(x=>f(x)===key)]);
- let n=0;
- for(const [cat,items] of groups(found,x=>x.cat)){
- const major=group(list,cat,items.length+' 题',String(++n).padStart(2,'0'));major.open=!!words[0];
- for(const [algo,sub] of groups(items,x=>x.tags[0])){
- const minor=group(major,algo,sub.length+' 题');minor.open=!!words[0];
- for(const x of sub){
- const el=group(minor,x.id+(x.i===1?' 【模板】扫描线 & 矩形面积并':''),'Problem '+String(x.i).padStart(2,'0'));
- const meta=document.createElement('div');meta.className='meta';meta.textContent=x.tags.join(' · ');
+const norm=s=>s.toLowerCase().replace(/\s/g,'');
+const words=field.value.trim().toLowerCase().split(/\s+/);
+const found=problems.filter(x=>{const doc=norm([x.cat,x.id,...x.tags,'Problem'+x.i,'Problem'+String(x.i).padStart(2,'0'),'C++',...(guide[x.id]||[])].join(' '));return words.every(w=>doc.includes(w))});
+list.replaceChildren();pager.replaceChildren();const total=Math.ceil(found.length/size);pageNo=Math.min(pageNo,total)||1;
+document.querySelector('#count').textContent=found.length+' 题 · 每页 20 题';
+if(!total){list.innerHTML='<div id="empty">没有找到匹配的题目</div>';return}
+function turn(n,label){const a=document.createElement('button');a.textContent=label;a.onclick=()=>{pageNo=n;render();document.querySelector('.row').scrollIntoView()};pager.append(a)}
+if(pageNo>1)turn(pageNo-1,'上一页');pager.append('第 '+pageNo+' / '+total+' 页');if(pageNo<total)turn(pageNo+1,'下一页');
+for(const x of found.slice((pageNo-1)*size,pageNo*size)){
+const [title,solution,warning]=guide[x.id]||[x.id,''];const row=group(list,title,x.id,'Problem '+String(x.i).padStart(2,'0'));
+const body=document.createElement('section');body.className='solution';row.append(body);const h=document.createElement('h3');h.textContent='简洁题解';body.append(h,solution);
+if(warning){const a=document.createElement('aside');a.textContent=warning;body.append(a)}
+const el=group(body,'C++ 原代码','');
+const meta=document.createElement('div');meta.className='meta';meta.textContent=x.tags.join(' · ');
  const copy=document.createElement('button');copy.textContent='复制代码';copy.onclick=async()=>{try{await navigator.clipboard.writeText(x.code);copy.textContent='已复制'}catch{copy.textContent='请手动复制'}setTimeout(()=>copy.textContent='复制代码',1800)};
  const pre=document.createElement('pre');meta.append(copy);el.append(meta,pre);
  el.ontoggle=()=>{if(!el.open||pre.hasChildNodes())return;
  const code=document.createElement('code');
  code.innerHTML=x.code.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|\b(?:int|long|signed|namespace|return|void|if|else|for|while|const|using|struct|bool|double|continue|break|auto|vector|class)\b/g,m=>m.startsWith('/')?'<i>'+m+'</i>':'<b>'+m+'</b>');pre.append(code)};
- }
- }
- }
 }
-field.oninput=render;document.onkeydown=e=>{if(e.key==='/'&&document.activeElement!==field){e.preventDefault();field.focus()}};render();
+}
+field.oninput=()=>{pageNo=1;render()};document.onkeydown=e=>{if(e.key==='/'&&document.activeElement!==field){e.preventDefault();field.focus()}};render();
 function paint(){
  const el=document.querySelector('canvas'),ctx=el.getContext('2d'),w=el.clientWidth,h=el.clientHeight,d=Math.min(2,devicePixelRatio),mobile=innerWidth<=700;
  el.width=w*d;el.height=h*d;ctx.scale(d,d);
